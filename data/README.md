@@ -1,10 +1,9 @@
-# Dataset acquisition
+# Dataset files
 
-Run `python -m src.data_loader` from the repository root. The script retrieves UCI dataset **198** via the official `ucimlrepo` client and writes the unmodified feature/target table to `data/raw/steel_plates_faults_uci.csv`, plus retrieval metadata.
+- `raw/steel_plates_faults_uci.csv`: committed 1,941-row, 34-column CSV used to calculate the repository's numerical results.
+- `data_dictionary.md`: definitions of the 27 predictors and seven target labels.
+- `ATTRIBUTION.md`: original UCI citation, licence and the public mirror used to retrieve the CSV.
 
-- Official page: https://archive.ics.uci.edu/dataset/198/steel+plates+faults
-- DOI: https://doi.org/10.24432/C5J88N
-- License: CC BY 4.0; retain attribution.
-- Published dataset: 1,941 rows, 27 predictors and seven binary target columns.
+Original dataset: [UCI Steel Plates Faults, ID 198](https://archive.ics.uci.edu/dataset/198/steel+plates+faults), DOI https://doi.org/10.24432/C5J88N. License: CC BY 4.0.
 
-The execution environment used to initialize this repository did not have outbound network access, so no raw data file is claimed to have been downloaded or committed. Acquisition is reproducible on a network-enabled machine.
+The committed CSV was retrieved from this public GitHub mirror: https://github.com/iamMPAI/Steel-plates-faults/blob/main/stell-faults.csv. It contains the 27 feature columns and seven one-hot target columns. The numerical report is calculated from this CSV. The official `src.data_loader` acquisition route is also retained so the source can be fetched directly from UCI when network access is available.
