@@ -126,14 +126,5 @@ Use measured category distributions to prioritize inspection review; compare mea
 - Statistical tests depend on sampling and independence assumptions.
 - The committed numerical tables are descriptive; they do not establish causes or factory-wide defect rates.
 
-## Resume-ready description
-**Steel Manufacturing Quality & Defect Analysis | Python, Pandas, SQL, SQLite, SciPy, Streamlit**
-- Analyzed **1,941** UCI steel-plate defect observations across **27** inspection features and **7** defect labels.
-- Quantified defect distribution, including **673 Other_Faults (34.67%)**, **402 Bumps (20.71%)** and **391 K_Scatch (20.14%)**.
-- Compared plate thickness, pixel area and perimeter by defect category; implemented non-parametric hypothesis tests and 17 SQL queries.
-- Developed a Streamlit dashboard with interactive filters, statistical insights and record-level exploration.
-
-Use measured findings only within the dataset's stated scope. Do not describe sample shares as factory defect rates or claim defect reduction/prediction.
-
 ## Acknowledgements
 Thanks to M. Buscema, S. Terzi and W. Tastle and UCI for publishing the dataset under CC BY 4.0.
