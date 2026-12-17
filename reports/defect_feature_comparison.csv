@@ -1,0 +1,8 @@
+defect_type,count,share_percent,mean_plate_thickness,median_plate_thickness,mean_pixels_area,median_pixels_area,median_x_perimeter
+Pastry,158,8.1401,92.9051,85,561.6203,209,20
+Z_Scratch,190,9.7888,74.5789,70,506.5947,146,28
+K_Scatch,391,20.1443,40.1790,40,7622.6547,6281,271
+Stains,72,3.7094,50.6944,50,19.9167,16.5,7
+Dirtiness,55,2.8336,84.4545,100,363.4909,145,28
+Bumps,402,20.7110,76.9303,70,238.4652,120.5,17
+Other_Faults,673,34.6728,102.6003,70,584.3715,146,25
