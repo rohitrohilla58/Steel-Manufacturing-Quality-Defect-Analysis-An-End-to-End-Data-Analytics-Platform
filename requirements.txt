@@ -1,0 +1,11 @@
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+scipy>=1.11
+sqlalchemy>=2.0
+streamlit>=1.31
+ucimlrepo>=0.0.7
+jupyter>=1.0
+pytest>=8.0
