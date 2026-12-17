@@ -39,10 +39,15 @@ if steel!="All":
 
 overview,defects,features,stats_tab,explorer=st.tabs(["Executive overview","Defect analysis","Feature analysis","Statistical insights","Data explorer"])
 with overview:
-    a,b,c=st.columns(3)
+    top_counts=defect_counts(filtered)
+    top_name=str(top_counts.index[0]) if len(top_counts) else "—"
+    top_count=int(top_counts.iloc[0]) if len(top_counts) else 0
+    top_share=100*top_count/len(filtered) if len(filtered) else 0
+    a,b,c,d=st.columns(4)
     a.metric("Filtered observations",f"{len(filtered):,}")
     b.metric("Defect categories",filtered["defect_type"].nunique())
-    c.metric("Median thickness",f"{filtered['Steel_Plate_Thickness'].median():.2f}" if len(filtered) else "—")
+    c.metric("Most common defect",top_name, f"{top_count:,} records ({top_share:.2f}%)" if len(filtered) else None)
+    d.metric("Median plate thickness",f"{filtered['Steel_Plate_Thickness'].median():.2f}" if len(filtered) else "—")
     st.info("Counts are within the UCI defect-observation sample. They are not defect rates among all manufactured plates.")
     st.plotly_chart(px.bar(defect_counts(filtered).rename_axis("defect_type").reset_index(name="observations"),x="defect_type",y="observations",title="Observed defect categories"),use_container_width=True)
 with defects:
@@ -53,6 +58,9 @@ with defects:
 with features:
     feature=st.selectbox("Measurement",["Steel_Plate_Thickness","Pixels_Areas","X_Perimeter","Y_Perimeter","Sum_of_Luminosity"])
     st.plotly_chart(px.box(filtered,x="defect_type",y=feature,color="defect_type",title=f"{feature} by defect category"),use_container_width=True)
+    st.subheader(f"Numerical summary: {feature}")
+    summary=filtered.groupby("defect_type")[feature].agg(["count","mean","median","std","min","max"]).round(3)
+    st.dataframe(summary,use_container_width=True)
     corr=spearman_matrix(filtered)
     st.plotly_chart(px.imshow(corr,text_auto=".2f",aspect="auto",title="Spearman correlation matrix"),use_container_width=True)
 with stats_tab:
